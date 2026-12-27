@@ -119,7 +119,17 @@ dialog.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-heigh
 dialog.lb[open]{display:flex;flex-direction:column;align-items:center;gap:14px}dialog.lb::backdrop{background:#000c}
 .lb img{flex:1;min-height:0;width:100%;object-fit:contain}.lb .bar{display:flex;gap:18px}
 .lb button{width:52px;height:52px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:#efcdb8;font:400 24px/1 Sans,sans-serif;cursor:pointer}
-</style></head><body><main>
+.intro{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#262626;transition:opacity .6s ease,visibility 0s .6s}
+.intro img{width:min(78vw,460px,70vh);height:auto;opacity:0;transform:scale(.9)}
+.intro.go img{opacity:1;transform:none;transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.intro.fim{opacity:0;visibility:hidden;pointer-events:none}
+html.abrindo{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.intro img{transform:none}.intro.go img{transition:opacity .4s}}
+</style></head><body><div class="intro" aria-hidden="true"><img src="img/logo3d.png" width="619" height="571" alt=""></div><noscript><style>.intro{display:none}</style></noscript>
+<script>(function(){var t=document.querySelector('.intro'),m=t.querySelector('img'),r=document.documentElement,ok=false;r.classList.add('abrindo');
+function sai(){t.classList.add('fim');r.classList.remove('abrindo');setTimeout(function(){t.remove()},700)}
+function entra(){if(ok)return;ok=true;requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('go')})});setTimeout(sai,2200)}
+(m.decode?m.decode():Promise.reject()).then(entra,entra);setTimeout(entra,1500);t.onclick=sai})()</script><main>
 <div class="dark"><div class="hero"><img class="logo" src="img/logo3d.png" alt="Emi Belezaria">
 <div class="frame"><img src="img/hero.jpg" alt="Fachada da Emi Belezaria" width="900" height="1200" fetchpriority="high"></div>
 <h1>Seu momento de beleza começa aqui ✨</h1><div class="meta"><span>Cabelos · Maquiagem · Unhas · Estética</span><span>Piracicaba/SP</span></div>
